@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 809" width="720" height="809" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Continuous V-Model: development and QA feedback</title>
+  <desc id="desc">Define URS and SyRS categories, then author each specification. An approved SyRS revision starts a development ticket; code, tests and pull requests stay in Git. CI supplies test evidence and the staging artifact. Production uses the same approved artifact. QA tickets are triaged as defects, requirement changes, or no product change. Defects reuse the approved SyRS, requirement changes return to URS or SyRS, and the original QA ticket closes after the deployed fix is confirmed.</desc>
+  <defs>
+    <marker id="forward" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l6 3l-6 3z" fill="#305f91"/></marker>
+    <marker id="return" markerWidth="8" markerHeight="8" refX="6.7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l6 3l-6 3z" fill="#9a5627"/></marker>
+  </defs>
+  <style>
+    text{font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;fill:#17314b}
+    .section{font-size:17px;font-weight:740;fill:#234e77}.qa-section{fill:#8f4b24}
+    .major{font-size:18px;font-weight:740}.minor{font-size:15px;fill:#405670}.qa-text{fill:#72411f}
+    .box{fill:#fff;stroke:#cad8e6}.evidence{fill:#ecf5fc;stroke:#b9d2e8}.devbox{fill:#e6f0fb;stroke:#a6bed9}
+    .qabox{fill:#fff;stroke:#e5cdbb}.keyqa{fill:#fbefe4;stroke:#d9966b}
+    .action,.feedback,.pair,.returnline,.scm{fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .action{stroke:#305f91;stroke-width:2;marker-end:url(#forward)}.pair{stroke:#829bb4;stroke-width:1.6;stroke-dasharray:4 5}
+    .feedback,.returnline,.scm{stroke:#9a5627;stroke-width:1.9;marker-end:url(#return)}.returnline,.scm{stroke-dasharray:5 5}
+  </style>
+  <rect width="720" height="809" rx="14" fill="#f7fafc"/>
+  <rect x="20" y="508" width="680" height="294" rx="10" fill="#fcf6f0" stroke="#eddfd3"/>
+  <text x="38" y="34" class="section">01  Requirements, implementation and V&amp;V</text>
+  <text x="38" y="536" class="section qa-section">02  QA triage and the next cycle</text>
+  <path class="pair" d="M283 96H433"/>
+  <path class="pair" d="M307 182H411"/>
+  <path class="action" d="M159 130l23 15"/>
+  <path class="action" d="M183 216l23 15"/>
+  <path class="action" d="M208 302l27 15"/>
+  <path class="action" d="M357 354H386"/>
+  <path class="action" d="M500 321v-19"/>
+  <path class="action" d="M388 366h-17V194h37"/>
+  <path class="action" d="M531 149l22-17"/>
+  <path class="action" d="M626 266h60V110h-15"/>
+  <path class="action" d="M669 76h26v361h-25"/>
+  <path class="action" d="M554 464v79"/>
+  <path class="scm" d="M210 388v18"/>
+  <path class="feedback" d="M286 435h38v111"/>
+  <path class="feedback" d="M449 574h-22"/>
+  <path class="feedback" d="M335 603v19H135v15"/>
+  <path class="feedback" d="M335 622h24v15"/>
+  <path class="feedback" d="M359 622h224v15"/>
+  <path class="returnline" d="M31 672H16V271h78"/>
+  <path class="returnline" d="M360 720v11H9V101h38"/>
+  <path class="returnline" d="M9 183h62"/>
+  <path class="feedback" d="M669 452h39v311h-26"/>
+  <path class="feedback" d="M583 721v23"/>
+  <rect x="49" y="62" width="234" height="68" rx="8" class="box"/>
+  <text x="63" y="86" class="major">URS</text>
+  <text x="63" y="107" class="minor">1. Define user categories</text>
+  <text x="63" y="124" class="minor">2. Write needs + acceptance</text>
+  <rect x="73" y="148" width="234" height="68" rx="8" class="box"/>
+  <text x="87" y="172" class="major">SyRS</text>
+  <text x="87" y="193" class="minor">1. Define responsibility areas</text>
+  <text x="87" y="210" class="minor">2. Write linked, testable specs</text>
+  <rect x="97" y="234" width="225" height="68" rx="8" class="devbox"/>
+  <text x="111" y="258" class="major">Development ticket</text>
+  <text x="111" y="279" class="minor">Approved SyRS revision</text>
+  <text x="111" y="296" class="minor">Scope + verification plan</text>
+  <rect x="433" y="62" width="236" height="68" rx="8" class="evidence"/>
+  <text x="447" y="86" class="major">SyVA</text>
+  <text x="447" y="107" class="minor">Validate the URS</text>
+  <text x="447" y="124" class="minor">On the staging artifact</text>
+  <rect x="411" y="148" width="236" height="68" rx="8" class="evidence"/>
+  <text x="425" y="172" class="major">SyVE</text>
+  <text x="425" y="193" class="minor">Verify the SyRS</text>
+  <text x="425" y="210" class="minor">Against code + test evidence</text>
+  <rect x="400" y="239" width="226" height="56" rx="8" class="evidence"/>
+  <text x="414" y="263" class="major">Staging</text>
+  <text x="414" y="284" class="minor">Deploy the candidate artifact</text>
+  <rect x="125" y="320" width="232" height="68" rx="8" class="box"/>
+  <text x="139" y="344" class="major">Development repo</text>
+  <text x="139" y="365" class="minor">Implement code and tests</text>
+  <text x="139" y="382" class="minor">Link branch · PR · commit</text>
+  <rect x="389" y="320" width="222" height="68" rx="8" class="box"/>
+  <text x="403" y="344" class="major">CI/CD build</text>
+  <text x="403" y="365" class="minor">Commit → artifact digest</text>
+  <text x="403" y="382" class="minor">Collect test evidence</text>
+  <rect x="450" y="408" width="219" height="56" rx="8" class="box"/>
+  <text x="464" y="432" class="major">Production release</text>
+  <text x="464" y="453" class="minor">V&amp;V passed · same artifact</text>
+  <rect x="51" y="408" width="235" height="56" rx="8" class="box"/>
+  <text x="65" y="432" class="major">Untracked Git changes</text>
+  <text x="65" y="453" class="minor">Reconciliation review</text>
+  <rect x="450" y="546" width="219" height="57" rx="8" class="keyqa"/>
+  <text x="464" y="570" class="major">QA ticket</text>
+  <text x="464" y="591" class="minor">Env · release · evidence</text>
+  <rect x="242" y="546" width="181" height="57" rx="8" class="qabox"/>
+  <text x="256" y="570" class="major">Impact review</text>
+  <text x="256" y="591" class="minor">Choose a disposition</text>
+  <rect x="31" y="639" width="208" height="80" rx="8" class="qabox"/>
+  <text x="45" y="663" class="major">Defect</text>
+  <text x="45" y="684" class="minor">Use the approved SyRS</text>
+  <text x="45" y="701" class="minor">Open a new DEV</text>
+  <rect x="255" y="639" width="208" height="80" rx="8" class="qabox"/>
+  <text x="269" y="663" class="major">Requirement change</text>
+  <text x="269" y="684" class="minor">Revise URS and/or SyRS</text>
+  <text x="269" y="701" class="minor">Approve, then open DEV</text>
+  <rect x="479" y="639" width="210" height="80" rx="8" class="qabox"/>
+  <text x="493" y="663" class="major">No product change</text>
+  <text x="493" y="684" class="minor">Ops action or duplicate</text>
+  <text x="493" y="701" class="minor">Record why; no DEV</text>
+  <text x="567" y="499" class="minor">Issue found</text>
+  <rect x="31" y="746" width="649" height="55" rx="8" class="qabox"/>
+  <text x="45" y="770" class="major">Close the original QA ticket</text>
+  <text x="45" y="791" class="minor">For a fix: link the deployed release and confirm resolution.</text>
+</svg>

@@ -3,6 +3,7 @@
 | 객체 집합 | 관계 및 역할 |
 | --- | --- |
 | Product, Capability, Profile | 제품에 사용자 기능과 독립 정책 프로필을 부여한다. |
+| RequirementCategory | 제품과 명세 수준(URS/SyRS)으로 구분하며 업무 목표 또는 시스템 책임과 범위를 기술한다. 개정에 적용한 분류를 추적한다. |
 | Requirement, RequirementRevision, Baseline | 안정 ID와 불변 개정은 분리하고 기준선은 특정 승인 개정들을 참조한다. SyRS는 상위 URS 또는 승인된 기술 근거를 참조한다. |
 | LogicalModule, ImplementationMapping | 논리 모듈을 외부 Repo·경로·코드 식별자에 연결한다. |
 | Repository, ProductRepositoryLink, Branch, RoleAssignment, MappingRule, ManagementPolicy | 제품–저장소 다대다 연결, 원격 ref와 플랫폼의 역할·정책 분리. |
