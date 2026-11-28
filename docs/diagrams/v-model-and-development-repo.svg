@@ -1,86 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 803" width="800" height="803" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="278" viewBox="0 0 708 278" role="img" aria-labelledby="title" xml:lang="ko">
 <title id="title">Continuous V-Model과 개발 저장소</title>
-<desc id="desc">ALF에서 URS, SyRS, 모듈 설계, 개발 작업을 정의합니다. 개발팀은 외부 Git에서 구현하고 CI 산출물을 만듭니다. 검증 증적은 설계와 요구사항을 각각 확인합니다. 동일 산출물을 운영에 승격하고 QA와 미등록 코드 변경을 다음 변경에 반영합니다.</desc>
-<defs>
-  <marker id="arrow" markerWidth="8" markerHeight="8" refX="6.6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l5.6 3L1 7z" fill="#2563a6"/></marker>
-  <marker id="return" markerWidth="8" markerHeight="8" refX="6.6" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1l5.6 3L1 7z" fill="#8b4a29"/></marker>
-</defs>
-<style>
-text{font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;fill:#172b45}
-.banner{font-size:23px;font-weight:750}.kicker{font-size:14px;font-weight:750;fill:#245a8e}.title{font-size:19px;font-weight:700}.note{font-size:14px;fill:#435874}.hint{font-size:13px;font-weight:700;fill:#536983}.looptext{fill:#794426}.forward,.feedback,.paired{fill:none;stroke-linecap:round;stroke-linejoin:round}.forward{stroke:#2563a6;stroke-width:2.1;marker-end:url(#arrow)}.feedback{stroke:#8b4a29;stroke-width:2;stroke-dasharray:5 4;marker-end:url(#return)}.paired{stroke:#8296ad;stroke-width:1.5;stroke-dasharray:3 4}
-</style>
-<rect width="800" height="803" fill="#fff" rx="18"/>
-<text class="banner" x="38" y="36">Continuous V-Model</text>
-<text class="note" x="762" y="35" text-anchor="end">ALF와 개발 저장소의 연결</text>
-<rect x="34" y="54" width="732" height="318" rx="12" fill="#f1f6fb" stroke="#cfdeed"/>
-<rect x="34" y="408" width="732" height="132" rx="12" fill="#f6f8fb" stroke="#d7e0eb"/>
-<rect x="34" y="574" width="732" height="121" rx="12" fill="#f6f8fb" stroke="#d7e0eb"/>
-<rect x="34" y="715" width="732" height="64" rx="12" fill="#fcf6f0" stroke="#e9d8c8"/>
-<text class="kicker" x="49" y="78">01  ALF 관리 영역 · 제품 기준선과 V&amp;V 증적</text>
-<text class="kicker" x="49" y="435">02  개발 저장소 (GitHub / GitLab) 및 CI/CD</text>
-<text class="kicker" x="49" y="601">03  릴리즈와 운영 · 환경별 배포 이력</text>
-<path class="paired" d="M258 118H542"/>
-<path class="paired" d="M308 188H492"/>
-<path class="paired" d="M358 258H442"/>
-<path class="forward" d="M153 149l43 15"/>
-<path class="forward" d="M203 219l43 15"/>
-<path class="forward" d="M253 289l44 29"/>
-<path class="forward" d="M545 231l47-16"/>
-<path class="forward" d="M595 161l47-16"/>
-<path class="forward" d="M400 357v35H342v59H166v13"/>
-<path class="forward" d="M259 493h47"/>
-<path class="forward" d="M494 493h47"/>
-<path class="forward" d="M420 466v-65h155V286"/>
-<path class="forward" d="M727 493h52V120h-49"/>
-<path class="forward" d="M640 521v90"/>
-<path class="forward" d="M542 647h-47"/>
-<path class="forward" d="M307 647h-47"/>
-<path class="feedback" d="M73 647H18V121h50"/>
-<path class="feedback" d="M166 521v28H41v151h16v15"/>
-<text class="hint" x="400" y="113" text-anchor="middle">사용자 기대 ↔ 사용자 시나리오</text>
-<text class="hint" x="400" y="183" text-anchor="middle">시스템 조건 ↔ 시스템 증적</text>
-<text class="hint" x="400" y="253" text-anchor="middle">설계 ↔ 검토</text>
-<text class="hint" x="270" y="386" text-anchor="middle">변경 ID를 PR에 연결</text>
-<text class="hint" x="686" y="560" text-anchor="middle">V&amp;V 통과 + 승인</text>
-<rect x="72" y="94" width="183" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="163.5" y="116" text-anchor="middle">URS</text>
-<text class="note" x="163.5" y="137" text-anchor="middle">사용자 기대와 수용 조건</text>
-<rect x="545" y="94" width="183" height="54" rx="9" fill="#edf8f2" stroke="#bedaca"/>
-<text class="title" x="636.5" y="116" text-anchor="middle">SyVA</text>
-<text class="note" x="636.5" y="137" text-anchor="middle">사용자 시나리오 검수</text>
-<rect x="122" y="164" width="183" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="213.5" y="186" text-anchor="middle">SyRS</text>
-<text class="note" x="213.5" y="207" text-anchor="middle">검증 가능한 시스템 조건</text>
-<rect x="495" y="164" width="183" height="54" rx="9" fill="#edf8f2" stroke="#bedaca"/>
-<text class="title" x="586.5" y="186" text-anchor="middle">SyVE</text>
-<text class="note" x="586.5" y="207" text-anchor="middle">시스템 요구사항 검증</text>
-<rect x="172" y="234" width="183" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="263.5" y="256" text-anchor="middle">모듈 설계</text>
-<text class="note" x="263.5" y="277" text-anchor="middle">논리 책임과 구현 계획</text>
-<rect x="445" y="234" width="183" height="54" rx="9" fill="#edf8f2" stroke="#bedaca"/>
-<text class="title" x="536.5" y="256" text-anchor="middle">구현 검토</text>
-<text class="note" x="536.5" y="277" text-anchor="middle">코드 리뷰 · 단위 / 통합 테스트</text>
-<rect x="297" y="302" width="206" height="54" rx="9" fill="#deecf9" stroke="#a8c7e2"/>
-<text class="title" x="400" y="324" text-anchor="middle">개발 작업</text>
-<text class="note" x="400" y="345" text-anchor="middle">승인된 SyRS 개정 · 변경 ID</text>
-<rect x="73" y="466" width="185" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="165.5" y="488" text-anchor="middle">브랜치 · PR · 커밋</text>
-<text class="note" x="165.5" y="509" text-anchor="middle">개발팀 소유 · ALF는 역할 매핑</text>
-<rect x="307" y="466" width="185" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="399.5" y="488" text-anchor="middle">CI 빌드 산출물</text>
-<text class="note" x="399.5" y="509" text-anchor="middle">커밋 SHA → 산출물 digest</text>
-<rect x="542" y="466" width="185" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="634.5" y="488" text-anchor="middle">스테이징</text>
-<text class="note" x="634.5" y="509" text-anchor="middle">해당 산출물에서 사용자 검수</text>
-<rect x="542" y="615" width="185" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="634.5" y="637" text-anchor="middle">릴리즈 승인</text>
-<text class="note" x="634.5" y="658" text-anchor="middle">기준선과 산출물 고정</text>
-<rect x="307" y="615" width="185" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="399.5" y="637" text-anchor="middle">운영 배포</text>
-<text class="note" x="399.5" y="658" text-anchor="middle">검수한 산출물 그대로 승격</text>
-<rect x="73" y="615" width="185" height="54" rx="9" fill="#ffffff" stroke="#bdd2e7"/>
-<text class="title" x="165.5" y="637" text-anchor="middle">운영 피드백</text>
-<text class="note" x="165.5" y="658" text-anchor="middle">QA · 장애 → 영향 분석</text>
-<text class="kicker looptext" x="77" y="740">역방향 정합성 · 미등록 Git 변경</text>
-<text class="note" x="77" y="761">Webhook / 주기 스캔 → 영향 분석 · 담당자 알림 → 개정안 / 코드 수정 / 영향 없음 → 필요 시 다음 V</text>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3 0 6Z" fill="#406891"/></marker></defs>
+<style>text{font-family:system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-anchor:middle}.title{font-size:15px;font-weight:700;fill:#192f47}.detail{font-size:13px;fill:#41536a}.step,.pair{fill:none;stroke:#406891;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.step{marker-end:url(#arrow)}.pair{stroke:#8396aa;stroke-dasharray:4 4}</style>
+<rect width="708" height="278" rx="12" fill="#f7f9fc"/>
+<path class="pair" d="M202 38H428 M238 94H392 M274 150H356"/>
+<path class="step" d="M112 59l28 13 M148 115l28 13 M184 171l33 17 M317 211h36 M442 190v-18 M446 129l28-13 M482 73l28-13 M600 38h9"/>
+<rect x="22" y="18" width="180" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="112" y="34">URS</text><text class="detail" x="112" y="50">사용자 요구사항</text>
+<rect x="428" y="18" width="172" height="40" rx="7" fill="#edf5fc" stroke="#c5d8eb"/>
+<text class="title" x="514" y="34">SyVA</text><text class="detail" x="514" y="50">사용자 검수</text>
+<rect x="58" y="74" width="180" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="148" y="90">SyRS</text><text class="detail" x="148" y="106">시스템 요구사항</text>
+<rect x="392" y="74" width="172" height="40" rx="7" fill="#edf5fc" stroke="#c5d8eb"/>
+<text class="title" x="478" y="90">SyVE</text><text class="detail" x="478" y="106">시스템 검증</text>
+<rect x="94" y="130" width="180" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="184" y="146">설계</text><text class="detail" x="184" y="162">모듈과 구현 계획</text>
+<rect x="356" y="130" width="172" height="40" rx="7" fill="#edf5fc" stroke="#c5d8eb"/>
+<text class="title" x="442" y="146">리뷰·테스트</text><text class="detail" x="442" y="162">코드와 통합 검증</text>
+<rect x="127" y="191" width="190" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="222" y="207">개발 저장소</text><text class="detail" x="222" y="223">브랜치 · PR · 커밋</text>
+<rect x="356" y="191" width="172" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="442" y="207">CI/CD</text><text class="detail" x="442" y="223">빌드 산출물 → 스테이징</text>
+<rect x="611" y="18" width="85" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="653.5" y="34">릴리즈</text><text class="detail" x="653.5" y="50">동일 산출물</text>
+<path d="M22 247H686" stroke="#d7e1eb"/>
+<text class="detail" x="354" y="265">운영 피드백 / 미등록 Git 변경 → 영향 검토 → 다음 주기</text>
 </svg>

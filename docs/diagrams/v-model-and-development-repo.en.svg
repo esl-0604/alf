@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="708" height="278" viewBox="0 0 708 278" role="img" aria-labelledby="title" xml:lang="en">
+<title id="title">Continuous V-Model and development repositories</title>
+<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L6 3 0 6Z" fill="#406891"/></marker></defs>
+<style>text{font-family:system-ui,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;text-anchor:middle}.title{font-size:15px;font-weight:700;fill:#192f47}.detail{font-size:13px;fill:#41536a}.step,.pair{fill:none;stroke:#406891;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.step{marker-end:url(#arrow)}.pair{stroke:#8396aa;stroke-dasharray:4 4}</style>
+<rect width="708" height="278" rx="12" fill="#f7f9fc"/>
+<path class="pair" d="M202 38H428 M238 94H392 M274 150H356"/>
+<path class="step" d="M112 59l28 13 M148 115l28 13 M184 171l33 17 M317 211h36 M442 190v-18 M446 129l28-13 M482 73l28-13 M600 38h9"/>
+<rect x="22" y="18" width="180" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="112" y="34">URS</text><text class="detail" x="112" y="50">User requirements</text>
+<rect x="428" y="18" width="172" height="40" rx="7" fill="#edf5fc" stroke="#c5d8eb"/>
+<text class="title" x="514" y="34">SyVA</text><text class="detail" x="514" y="50">User validation</text>
+<rect x="58" y="74" width="180" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="148" y="90">SyRS</text><text class="detail" x="148" y="106">System requirements</text>
+<rect x="392" y="74" width="172" height="40" rx="7" fill="#edf5fc" stroke="#c5d8eb"/>
+<text class="title" x="478" y="90">SyVE</text><text class="detail" x="478" y="106">System verification</text>
+<rect x="94" y="130" width="180" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="184" y="146">Design</text><text class="detail" x="184" y="162">Modules and plan</text>
+<rect x="356" y="130" width="172" height="40" rx="7" fill="#edf5fc" stroke="#c5d8eb"/>
+<text class="title" x="442" y="146">Review and tests</text><text class="detail" x="442" y="162">Code and integration</text>
+<rect x="127" y="191" width="190" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="222" y="207">Development repo</text><text class="detail" x="222" y="223">Branch · PR · commit</text>
+<rect x="356" y="191" width="172" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="442" y="207">CI/CD</text><text class="detail" x="442" y="223">Build artifact → staging</text>
+<rect x="611" y="18" width="85" height="40" rx="7" fill="#fff" stroke="#c8d5e4"/>
+<text class="title" x="653.5" y="34">Release</text><text class="detail" x="653.5" y="50">Same artifact</text>
+<path d="M22 247H686" stroke="#d7e1eb"/>
+<text class="detail" x="354" y="265">Operational feedback / untracked Git changes → impact review → next cycle</text>
+</svg>
