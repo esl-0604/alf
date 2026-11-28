@@ -1,0 +1,24 @@
+# 가상 예제. 실행 설정이나 확정 스키마가 아니다.
+# 이 매핑은 외부 Git 저장소가 아니라 ALF 데이터베이스에 보존할 개념을 보여 준다.
+branch_mappings:
+  - pattern: main
+    roles: [reference]
+    policies: [monitoring, traceability, reconciliation, notification]
+  - pattern: develop
+    roles: [integration]
+    policies: [monitoring, verification]
+  - pattern: staging
+    roles: [validation]
+    policies: [validation]
+  - pattern: 'feature/*'
+    roles: [development]
+    policies: [traceability]
+  - pattern: 'release/*'
+    roles: [release_candidate]
+    policies: [verification, validation]
+  - pattern: 'hotfix/*'
+    roles: [hotfix]
+    policies: [monitoring, notification]
+  - pattern: 'experiment/*'
+    roles: [unmanaged]
+    policies: []
