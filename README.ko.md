@@ -8,9 +8,11 @@
 
 ## Continuous V-Model
 
-![사용자 요구사항은 사용자 검수, 시스템 요구사항은 시스템 검증, 설계는 코드 리뷰와 테스트로 확인합니다. Git과 CI/CD가 구현을 검증과 릴리즈에 연결합니다. 운영 피드백과 미등록 Git 변경은 영향 검토로 돌아갑니다.](docs/diagrams/v-model-and-development-repo.ko.svg)
+[![URS와 SyRS의 두 단계, 승인 SyRS에서 개발 티켓과 Git 구현으로 이어지는 흐름, 운영 QA 티켓이 영향 분석을 거쳐 다음 V-모델로 돌아가는 흐름.](docs/diagrams/continuous-v-model.ko.svg)](docs/diagrams/continuous-v-model.ko.svg)
 
 ALF는 요구사항과 검증 증적을 관리합니다. 개발팀은 GitHub나 GitLab에서 코드와 브랜치를 계속 관리합니다.
+
+[제품 V-모델 워크플로](docs/workflows/lifecycle.md) · [URS·SyRS 정의 절차](docs/workflows/requirements-definition.md)
 
 ## 개발
 

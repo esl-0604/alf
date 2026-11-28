@@ -8,9 +8,11 @@ A self-hosted platform that links product requirements to code, verification, an
 
 ## Continuous V-Model
 
-![User requirements pair with user validation, system requirements with system verification, and design with review and tests. Git and CI/CD connect implementation to verification and release. Operational feedback and untracked Git changes go back to impact review.](docs/diagrams/v-model-and-development-repo.en.svg)
+[![V-model with two-stage URS and SyRS authoring, an approved SyRS leading to a development ticket and Git implementation, and QA tickets returning to a new cycle through impact review.](docs/diagrams/continuous-v-model.en.svg)](docs/diagrams/continuous-v-model.en.svg)
 
 ALF tracks requirements and evidence. Developers keep control of code and branches in GitHub or GitLab.
+
+[Lifecycle workflow](docs/workflows/lifecycle.md) · [How URS and SyRS are defined](docs/workflows/requirements-definition.md)
 
 ## Development
 
