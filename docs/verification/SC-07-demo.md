@@ -21,4 +21,6 @@
 4. SyRS 개정 2를 승인하자 아키텍처가 `승인 무효 (상위 변경)`로 바뀌었고 DEV 발행은 409 `REVISION_MISMATCH`로 거부됐다. 기존 티켓 근거는 `SYRS@1`, `ARCH@1` 그대로다.
 5. 1280px와 390px 폭에서 확인했다. 390px에서 가로 스크롤이 없다.
 
+**화면 증적 (점검 4):** [SyRS 개정 후 아키텍처 승인 무효와 DEV 단계 차단](evidence/sc07-demo/alf-demo-revision-block.png) · [발행 요청 거절(409 REVISION_MISMATCH)과 기존 DEV 유지](evidence/sc07-demo/alf-demo-alert-view.png) · [승인 이력과 DEMO-DEV-001의 근거(SYRS@1, ARCH@1)](evidence/sc07-demo/alf-demo-ticket-view.png) · [DEV 게이트 차단 사유와 승인 이력(부분 캡처)](evidence/sc07-demo/alf-demo-ticket-trace.png)
+
 **한계:** 역할 선택은 로컬 페르소나이며 인증이 아니다. 외부 Git·CI·배포 연동, 제품 SyVE/SyVA 실행, 실제 기준선 승인은 범위 밖이다. SyRS v0.4에 추가한 DEV 후보(SYRS-022)는 아직 구현하지 않았으며, 데모의 DEV는 직접 작성해 발행한다.
