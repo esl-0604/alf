@@ -4,7 +4,7 @@
 
 A self-hosted platform that links product requirements to code, verification, and releases without replacing Git or CI/CD.
 
-**Status:** Phase 0. Requirements and design for the first scope (URS → SyRS → system architecture → DEV issuance) are approved, and a local demo runs that flow. No release yet.
+**Status:** Phase 0. Requirements and design for the first scope (URS → SyRS → system architecture → DEV issuance) are approved. A local prototype runs that flow: people use a web console, and agents use an MCP server on the same database. No release yet.
 
 ## Continuous V-Model
 
@@ -16,12 +16,11 @@ ALF tracks requirements and evidence. Developers keep control of code and branch
 
 ## Usage
 
-### 1. Try the flow in the demo
+### 1. Try the flow in the web console
 
-Requires Node.js 22.13 or later. No packages to install.
+Requires Node.js 22.13 or later. No packages to install. Run from the repository root:
 
 ```sh
-cd examples/sc07-demo
 npm start   # http://127.0.0.1:8844/
 ```
 
@@ -31,9 +30,18 @@ npm start   # http://127.0.0.1:8844/
 4. **System architecture:** define components and allocate every SyRS to one. Approve.
 5. **Issue a DEV ticket:** choose the approved SyRS and architecture revisions, then set the scope and the done and verification criteria.
 
-A missing field, an unapproved upstream document, or a revision mismatch blocks approval or issuance, and the reason is shown. Only the product owner role can approve or issue; the agent role can only draft. Data is stored in `examples/sc07-demo/.local/demo.sqlite3`. There is no login, so keep it on your machine and do not enter real company or customer data. The demo UI is in Korean; see the [demo guide](examples/sc07-demo/README.md).
+A missing field, an unapproved upstream document, or a revision mismatch blocks approval or issuance, and the reason is shown. Only the product owner role can approve or issue; the agent role can only draft. Data is stored in `app/.local/alf.sqlite3`; `ALF_DB` and `PORT` change the file and the port. There is no login, so keep it on your machine and do not enter real company or customer data. The UI is in Korean; see the [app guide](app/README.md).
 
-### 2. Apply the process to your product
+### 2. Connect an agent (MCP)
+
+The same app runs as an MCP server for coding agents, on the same database as the web console.
+
+- **Claude Code:** open the repository root and allow the `alf` server from [`.mcp.json`](.mcp.json). [AGENTS.md](AGENTS.md), loaded through [CLAUDE.md](CLAUDE.md), tells the agent to start with `alf_guide` and `alf_status`.
+- **Other MCP clients:** register `node /path/to/alf/app/mcp.mjs` as a stdio server. If it runs from another directory, set `ALF_DB` to the web console's file.
+
+The agent reads, drafts, and checks drafts against the server's rules. It gets the same status labels as the web console, with the blocking reasons and the next step. There are no approval or issuance tools, and the server refuses those commands from the agent role. The product owner approves and issues in the web console.
+
+### 3. Apply the process to your product
 
 Until the platform is built, follow the same process with documents and Git. ALF itself is developed this way.
 
@@ -45,7 +53,7 @@ Until the platform is built, follow the same process with documents and Git. ALF
 
 ### Not yet available
 
-Login and team sharing, Git and CI integration, automatic DEV candidates, running SyVE and SyVA, deployment, and QA feedback. They are follow-up scope in the [URS](docs/requirements/URS.md).
+Login and team sharing, Git and CI integration, automatic DEV candidates and DEV claims, running SyVE and SyVA, backup and export, deployment, and QA feedback. They are follow-up scope in the [URS](docs/requirements/URS.md).
 
 ## Development
 

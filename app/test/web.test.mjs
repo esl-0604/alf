@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createDemoServer } from '../server.mjs';
+import { createWebServer } from '../web.mjs';
 
 const tmpDirs = [];
 function dbPath() {
@@ -15,7 +15,7 @@ test.after(() => { for (const d of tmpDirs) fs.rmSync(d, { recursive: true, forc
 
 async function start(opts = {}) {
   const databaseFile = opts.databaseFile ?? dbPath();
-  const server = createDemoServer({ databaseFile, beforeAuditedWrite: opts.beforeAuditedWrite });
+  const server = createWebServer({ databaseFile, beforeAuditedWrite: opts.beforeAuditedWrite });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
   const close = () => new Promise((r) => { server.closeAllConnections?.(); server.close(() => r()); });

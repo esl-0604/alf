@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "alf": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["app/mcp.mjs"]
+    }
+  }
+}

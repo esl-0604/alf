@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { actors, DemoError } from './core.mjs';
-import { createStore } from './store.mjs';
+import { createStore, defaultDatabaseFile } from './store.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const host = '127.0.0.1';
@@ -44,7 +44,7 @@ async function body(req) {
   if(!data||typeof data!=='object'||Array.isArray(data)) throw new DemoError(400,'INVALID_INPUT','JSON 객체를 보내세요.');
   return data;
 }
-export function createDemoServer({ databaseFile=':memory:', beforeAuditedWrite }={}) {
+export function createWebServer({ databaseFile=':memory:', beforeAuditedWrite }={}) {
   const store = createStore(databaseFile,{beforeAuditedWrite});
   const app=createServer(async(req,res)=>{
     let projectId;
@@ -86,8 +86,8 @@ export function createDemoServer({ databaseFile=':memory:', beforeAuditedWrite }
 if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const port=Number(process.env.PORT||8844);
   if(!Number.isSafeInteger(port)||port<1||port>65535) throw Error('PORT는 1~65535 사이의 정수여야 합니다.');
-  const app=createDemoServer({databaseFile:process.env.ALF_DEMO_DB||resolve(dir,'.local/demo.sqlite3')});
-  app.listen(port,host,()=>console.log(`ALF SC-07 demo: http://${host}:${port}/`));
+  const app=createWebServer({databaseFile:defaultDatabaseFile()});
+  app.listen(port,host,()=>console.log(`ALF web console: http://${host}:${port}/`));
   process.once('SIGINT',()=>app.close());
   process.once('SIGTERM',()=>app.close());
 }

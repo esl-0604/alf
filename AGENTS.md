@@ -1,6 +1,17 @@
 # 프로젝트 작업 지침
 
-- Phase 0 프로젝트다. 첫 범위의 승인된 기준선([ALF-0011](docs/changes/ALF-0011.md))과 1차 데모(`examples/sc07-demo`)가 있다. [제품 명세](PROJECT_SPEC.md), [URS](docs/requirements/URS.md), [SyRS](docs/requirements/SyRS.md)부터 읽는다. 데모를 제품 구현 완료로, 승인을 검증 통과로 표현하지 않는다.
+## 시작
+
+- 이 저장소는 ALF다. 제품의 URS·SyRS·아키텍처·DEV는 ALF MCP 서버 `alf`([.mcp.json](.mcp.json))로 다룬다. 연결돼 있으면 먼저 `alf_guide`, `alf_status`를 호출해 역할과 다음 할 일을 확인한다. 연결되지 않았으면 [앱 안내](app/README.md)대로 연결해 달라고 요청한다.
+- MCP 연결은 항상 에이전트 역할이다. 읽기, 초안 작성·수정, 서버 규칙 점검만 한다. 승인과 DEV 발행은 제품 책임자가 웹 콘솔(`npm start`)에서 한다. 초안이 승인 가능이 되면 사람에게 승인을 요청하고 기다린다.
+- 제품 기록의 원본은 ALF DB다. 웹 콘솔과 MCP 서버가 같은 파일을 쓴다. 이 저장소의 Markdown은 ALF 자체의 요구사항·설계·변경 기록이므로 제품 기록을 여기에 따로 쓰지 않는다.
+- 프로토타입이라 로그인과 백업이 없다. 실제 회사·고객 데이터를 넣지 않는다. 웹 API에 제품 책임자로 요청하거나 DB 파일을 직접 고치지 않는다.
+- 기존 제품을 다룰 때 그 저장소는 읽기만 한다. 코드에서 확인한 사실과 추정을 구분해 보고하고, 확인할 수 없는 내용은 초안에 넣지 않는다.
+- ALF 자체를 바꾸는 일이면 아래 지침을 따른다.
+
+## ALF 자체 개발
+
+- Phase 0 프로젝트다. 첫 범위의 승인된 기준선([ALF-0011](docs/changes/ALF-0011.md))과 프로토타입([앱](app/README.md): 웹 콘솔, MCP 서버)이 있다. [제품 명세](PROJECT_SPEC.md), [URS](docs/requirements/URS.md), [SyRS](docs/requirements/SyRS.md)부터 읽는다. 프로토타입을 제품 구현 완료로, 승인을 검증 통과로 표현하지 않는다.
 - URS와 SyRS를 개정할 때 [정의 절차](docs/workflows/requirements-definition.md)에 따라 각 명세의 카테고리를 확인하고 요구사항을 작성한다. 정식 개발 티켓에는 승인 SyRS 개정을 연결한다.
 
 - 요구사항은 안정적인 ID와 별도 Revision을 사용한다. 변경 작업에는 관련 URS/SyRS, 대상 모듈, 영향 범위, 검증 방법을 남긴다. 승인된 Revision은 덮어쓰지 않고 새 개정안을 만든다.
