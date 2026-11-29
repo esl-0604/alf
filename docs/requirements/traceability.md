@@ -32,3 +32,5 @@
 | URS-026 | 없음 | SYRS-020 | 외부 PR·커밋 연결은 SYRS-020으로 분리. |
 
 [URS](URS.md) · [SyRS](SyRS.md) · [첫 범위 SyVE 계획](../verification/SC-07-SyVE.md). `참조 후보`는 SyRS 본문의 공식 상위 연결이 아니며 후속 범위에서 검토한다.
+
+**설계 후보:** [SC-07 SyRS → 구성요소 할당](../architecture/sc-07-system-architecture.md#4-syrs-할당). 이 매핑은 검토용이며 승인 개정이나 제품 검증을 대신하지 않는다.

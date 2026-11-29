@@ -8,3 +8,5 @@
 - 출구: 권한 있는 담당자가 승인한 아키텍처와 SyRS가 같은 제품·범위에 맞을 때만, 해당 설계에 근거한 정식 DEV를 발행한다. 라이브러리·DB·배포 형태는 이 문서에서 정하지 않는다.
 
 [첫 범위](../product/first-scope.md) · [SyVE 계획](../verification/SC-07-SyVE.md)
+
+[SC-07 시스템 아키텍처 설계 후보](sc-07-system-architecture.md)에서 11개 SyRS의 구성요소 할당을 검토한다. 승인 상태와 구분한다.
