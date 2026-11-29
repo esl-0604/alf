@@ -1,4 +1,4 @@
-// ALF 문서 점검: 요구사항 ID·시나리오·추적·SC-07 할당·SyVE 연결, 상대 링크와 앵커, 공개 자료 금지 표기.
+// ALF 문서 점검: 요구사항 ID·시나리오·추적·범위별(SC-07, SC-08) 할당·SyVE 연결, 상대 링크와 앵커, 공개 자료 금지 표기.
 // 사용: node tools/checks/check-docs.mjs [저장소 경로]
 // 비공개 금지어는 ALF_PRIVATE_MARKERS(쉼표 구분) 또는 저장소 루트의 .private-markers(한 줄에 하나, 커밋하지 않음)로 넘긴다.
 import fs from 'node:fs';
@@ -35,9 +35,13 @@ ursIds.forEach(id => check(inScenario.has(id), `${id}: 시나리오 미포함`))
 // SyRS: ID, 카테고리, 상위 URS
 const syrs = read('docs/requirements/SyRS.md');
 const rowsOf = s => s.split('\n').filter(l => /^\| SYRS-\d{3} /.test(l)).map(l => { const c = l.split('|').map(x => x.trim()); return { id: c[1], cat: c[2], parents: [...c[3].matchAll(/URS-\d{3}/g)].map(x => x[0]), verify: c[5] }; });
-const first = rowsOf((syrs.split(/^## 2\./m)[1] || '').split(/^## 3\./m)[0]);
-const later = rowsOf(syrs.split(/^## 3\./m)[1] || '');
-const all = [...first, ...later];
+// 장 제목으로 범위를 나눈다: 첫 범위(SC-07), 두 번째 범위(SC-08), 후속 범위.
+const syrsSections = syrs.split(/^## /m).slice(1);
+const rowsIn = kw => rowsOf(syrsSections.filter(s => s.split('\n')[0].includes(kw)).join('\n'));
+const first = rowsIn('첫 범위');
+const second = rowsIn('두 번째 범위');
+const later = rowsIn('후속 범위');
+const all = [...first, ...second, ...later];
 check(new Set(all.map(r => r.id)).size === all.length, 'SyRS ID 중복');
 all.forEach(r => {
   check(sCats.includes(r.cat), `${r.id}: 카테고리 ${r.cat} 없음`);
@@ -48,29 +52,40 @@ all.forEach(r => {
 // 추적 매트릭스: URS당 한 행, 상위 관계와 양방향 일치
 const trace = read('docs/requirements/traceability.md');
 const noRef = s => s.replace(/SYRS-\d{3} \(참조 후보\)/g, '');
-const trRows = trace.split('\n').filter(l => /^\| URS-\d{3} /.test(l)).map(l => { const c = l.split('|').map(x => x.trim()); return { id: c[1], first: [...noRef(c[2]).matchAll(/SYRS-\d{3}/g)].map(x => x[0]), later: [...noRef(c[3]).matchAll(/SYRS-\d{3}/g)].map(x => x[0]) }; });
+// 열은 머리글 이름으로 찾는다.
+const trHead = (trace.split('\n').find(l => /^\| URS \|/.test(l)) || '').split('|').map(x => x.trim());
+const trCol = name => trHead.findIndex(h => h.startsWith(name));
+const [cFirst, cSecond, cLater] = [trCol('첫 범위'), trCol('두 번째 범위'), trCol('후속')];
+check(cFirst > 0 && cLater > 0, '추적표 머리글: 첫 범위·후속 열 없음');
+check(second.length === 0 || cSecond > 0, '추적표 머리글: 두 번째 범위 열 없음');
+const idsIn = (c, i) => (i > 0 ? [...noRef(c[i] || '').matchAll(/SYRS-\d{3}/g)].map(x => x[0]) : []);
+const trRows = trace.split('\n').filter(l => /^\| URS-\d{3} /.test(l)).map(l => { const c = l.split('|').map(x => x.trim()); return { id: c[1], first: idsIn(c, cFirst), second: idsIn(c, cSecond), later: idsIn(c, cLater) }; });
 check(trRows.length === ursIds.length && new Set(trRows.map(r => r.id)).size === ursIds.length, `추적표 행 ${trRows.length}개, URS ${ursIds.length}개`);
 trRows.forEach(r => {
   r.first.forEach(s => { check(first.some(x => x.id === s), `추적 ${r.id}: ${s}는 첫 범위 SyRS가 아님`); check(all.find(x => x.id === s)?.parents.includes(r.id), `추적 ${r.id}: ${s}의 상위가 아님`); });
+  r.second.forEach(s => { check(second.some(x => x.id === s), `추적 ${r.id}: ${s}는 두 번째 범위 SyRS가 아님`); check(all.find(x => x.id === s)?.parents.includes(r.id), `추적 ${r.id}: ${s}의 상위가 아님`); });
   r.later.forEach(s => { check(later.some(x => x.id === s), `추적 ${r.id}: ${s}는 후속 SyRS가 아님`); check(all.find(x => x.id === s)?.parents.includes(r.id), `추적 ${r.id}: ${s}의 상위가 아님`); });
 });
-all.forEach(s => s.parents.forEach(p => { const row = trRows.find(r => r.id === p); check(row && [...row.first, ...row.later].includes(s.id), `${s.id}: 추적표 ${p} 행에 없음`); }));
+all.forEach(s => s.parents.forEach(p => { const row = trRows.find(r => r.id === p); check(row && [...row.first, ...row.second, ...row.later].includes(s.id), `${s.id}: 추적표 ${p} 행에 없음`); }));
 
-// SC-07: 첫 범위 SyRS의 구성요소 할당과 SyVE 케이스
+// SyAD: 범위별 SyRS의 구성요소 할당과 SyVE 케이스(SC-07, SC-08)
 const arch = read('docs/architecture/sc-07-system-architecture.md');
 const comps = [...arch.matchAll(/^\| (C-[A-Z]+) \|/gm)].map(m => m[1]);
 const alloc = ((arch.split(/^## 4\./m)[1] || '').split(/^## 5\./m)[0]).split('\n').filter(l => /^\| SYRS-/.test(l)).map(l => { const c = l.split('|').map(x => x.trim()); return { id: c[1], owner: c[2], v: c[4] }; });
-const syve = read('docs/verification/SC-07-SyVE.md');
-const cases = syve.split(/^## /m).slice(1).filter(s => /^V-\d\d/.test(s)).map(s => ({ v: s.slice(0, 4), targets: [...(s.match(/\*\*대상:\*\*[^\n]*/)?.[0] ?? '').matchAll(/SYRS-\d{3}/g)].map(x => x[0]) }));
-first.forEach(s => {
+const casesOf = f => fs.existsSync(path.join(root, f)) ? read(f).split(/^## /m).slice(1).filter(s => /^V-\d\d/.test(s)).map(s => ({ v: s.slice(0, 4), targets: [...(s.match(/\*\*대상:\*\*[^\n]*/)?.[0] ?? '').matchAll(/SYRS-\d{3}/g)].map(x => x[0]) })) : [];
+const scopes = [['SC-07', first, casesOf('docs/verification/SC-07-SyVE.md')], ['SC-08', second, casesOf('docs/verification/SC-08-SyVE.md')]];
+const cases = scopes.flatMap(([, , c]) => c);
+check(new Set(cases.map(c => c.v)).size === cases.length, 'SyVE 케이스 번호 중복');
+for (const [sc, rows, scCases] of scopes) rows.forEach(s => {
   const a = alloc.find(x => x.id === s.id);
   check(a, `${s.id}: 구성요소 할당 없음`);
   check(!a || comps.includes(a.owner), `${s.id}: 담당 ${a?.owner} 없음`);
-  const c = cases.find(x => x.targets.includes(s.id));
-  check(c, `${s.id}: SyVE 케이스 없음`);
+  const c = scCases.find(x => x.targets.includes(s.id));
+  check(c, `${s.id}: ${sc} SyVE 케이스 없음`);
   check(!c || (s.verify.includes(c.v) && a?.v === c.v), `${s.id}: SyVE 번호 불일치`);
 });
-alloc.forEach(a => check(first.some(s => s.id === a.id), `할당표 ${a.id}: 첫 범위 SyRS가 아님`));
+alloc.forEach(a => check([...first, ...second].some(s => s.id === a.id), `할당표 ${a.id}: 첫·두 번째 범위 SyRS가 아님`));
+cases.forEach(c => c.targets.forEach(t => check([...first, ...second].some(s => s.id === t), `${c.v}: 대상 ${t}가 범위 SyRS가 아님`)));
 
 // 파일 목록
 const files = [];
@@ -126,5 +141,5 @@ for (const p of files) {
   if (rel.endsWith('.md') && text.includes('\u2014')) errors.push(`em dash: ${rel}`);
 }
 
-console.log(`URS ${ursIds.length}, 시나리오 ${Object.keys(scenarios).length}, SyRS ${all.length}(첫 범위 ${first.length}), 할당 ${alloc.length}, SyVE 케이스 ${cases.length}, 상대 링크 ${links}, 공개 점검 파일 ${scanned}, 비공개 표기 ${privateMarkers.length}개`);
+console.log(`URS ${ursIds.length}, 시나리오 ${Object.keys(scenarios).length}, SyRS ${all.length}(첫 범위 ${first.length}, 두 번째 범위 ${second.length}), 할당 ${alloc.length}, SyVE 케이스 ${cases.length}, 상대 링크 ${links}, 공개 점검 파일 ${scanned}, 비공개 표기 ${privateMarkers.length}개`);
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; } else console.log('통과');
