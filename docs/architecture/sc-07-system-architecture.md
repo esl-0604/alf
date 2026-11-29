@@ -1,6 +1,6 @@
 # SC-07 시스템 아키텍처
 
-**v0.2 · 설계 초안 · 승인 전.** [SyRS v0.3 후보](https://github.com/esl-0604/alf/blob/6de039bb30a38558d4f07141e98ad1b8a3b8dd40/docs/requirements/SyRS.md)의 첫 범위 11개와 [SyRS v0.4](../requirements/SyRS.md)에서 추가한 SYRS-022, 모두 12개를 대상으로 한다. 커밋 링크는 설계 입력을 고정할 뿐 승인된 기준선이 아니다. 승인 시 제품·범위와 실제 `SyRS-ID@revision`을 다시 대조한다.
+**v0.2 · 승인 (2026-11-29, [ALF-0011](../changes/ALF-0011.md)).** 승인된 [SyRS v0.4](../requirements/SyRS.md)의 첫 범위 12개를 대상으로 한다. 설계 입력의 이력은 [SyRS v0.3 검토 커밋](https://github.com/esl-0604/alf/blob/6de039bb30a38558d4f07141e98ad1b8a3b8dd40/docs/requirements/SyRS.md)과 [ALF-0009](../changes/ALF-0009.md)에 남아 있다.
 
 ## 1. 시스템 경계와 배포 가정
 
@@ -44,7 +44,7 @@
 
 ## 4. SyRS 할당
 
-한 항목에 책임 주체 하나를 두고, 나머지는 협력 요소로 표시한다. 이 표는 승인 전 후보 ID 매핑이며, 승인 후에는 같은 표를 실제 개정에 고정한다.
+한 항목에 책임 주체 하나를 두고, 나머지는 협력 요소로 표시한다. 이 표는 승인된 할당이며 ALF-0011에 기록한 개정에 고정된다.
 
 | SyRS | 책임 구성요소 | 협력 구성요소 | 검증 근거 |
 | --- | --- | --- | --- |
@@ -63,6 +63,6 @@
 
 ## 5. 설계 검토 종료 조건
 
-[설계 검토](../verification/SC-07-architecture-review.md)에서 12개 SyRS의 담당·검증 연결, 개정 불일치·권한 거부·재시도·감사 실패·낡은 후보의 안전한 상태를 확인한다. 관련 URS와 SyRS의 공식 개정이 승인되기 전에는 이 설계를 정식 승인하지 않는다. 이 문서는 개발 티켓 발행이나 제품 구현이 아니다.
+[설계 검토](../verification/SC-07-architecture-review.md)에서 12개 SyRS의 담당·검증 연결, 개정 불일치·권한 거부·재시도·감사 실패·낡은 후보의 안전한 상태를 확인한다. 이 설계는 URS·SyRS와 함께 2026-11-29에 승인했다. 이 문서는 개발 티켓 발행이나 제품 구현이 아니다.
 
 [첫 범위](../product/first-scope.md) · [SyRS 검토](https://github.com/esl-0604/alf/pull/3) · [SyVE 계획](../verification/SC-07-SyVE.md)
