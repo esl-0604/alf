@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALF · 1차 데모 (SC-07)</title>
+  <meta name="description" content="ALF SC-07 제품 등록 로컬 데모">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">A</span>
+      <div>
+        <h1>ALF · 1차 데모</h1>
+        <p>SC-07 제품 등록: Git 없이 초안, 승인, 로컬 DEV까지</p>
+      </div>
+    </div>
+    <p class="demo-note" role="note"><strong>로컬 데모</strong> 이 화면의 승인은 시연용 기록이며 실제 조직 승인이 아닙니다.</p>
+  </header>
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="app" class="layout">
+    <p class="loading">불러오는 중...</p>
+  </div>
+  <noscript><p class="loading">이 데모는 JavaScript가 필요합니다.</p></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
