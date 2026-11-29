@@ -1,6 +1,6 @@
 # 프로젝트 작업 지침
 
-- 실행 코드가 없는 Phase 0 프로젝트다. [제품 명세](PROJECT_SPEC.md), [URS](docs/requirements/URS.md), [SyRS](docs/requirements/SyRS.md)부터 읽는다. 설계 초안을 구현 완료나 공식 승인으로 표현하지 않는다.
+- Phase 0 프로젝트다. 첫 범위의 승인된 기준선([ALF-0011](docs/changes/ALF-0011.md))과 1차 데모(`examples/sc07-demo`)가 있다. [제품 명세](PROJECT_SPEC.md), [URS](docs/requirements/URS.md), [SyRS](docs/requirements/SyRS.md)부터 읽는다. 데모를 제품 구현 완료로, 승인을 검증 통과로 표현하지 않는다.
 - URS와 SyRS를 개정할 때 [정의 절차](docs/workflows/requirements-definition.md)에 따라 각 명세의 카테고리를 확인하고 요구사항을 작성한다. 정식 개발 티켓에는 승인 SyRS 개정을 연결한다.
 
 - 요구사항은 안정적인 ID와 별도 Revision을 사용한다. 변경 작업에는 관련 URS/SyRS, 대상 모듈, 영향 범위, 검증 방법을 남긴다. 승인된 Revision은 덮어쓰지 않고 새 개정안을 만든다.

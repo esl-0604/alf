@@ -4,7 +4,7 @@ ALF 설계·개발 세션의 요청, 응답, 화면을 남긴다. 기록은 당�
 
 | 기록 | 내용 |
 | --- | --- |
-| [2026-11-28 ~ 29 세션](aside-session-2026-11-28.md) | 저장소 이관부터 ADR-0002 반영까지 요청 26건과 응답 정리본 |
+| [2026-11-28 ~ 29 세션](aside-session-2026-11-28.md) | 저장소 이관부터 기준선 승인까지 요청 29건과 응답 정리본 |
 | [images](images/) | 응답에 첨부한 GitHub·개발 워크스페이스 화면 |
 | [visuals](visuals/) | 응답에 포함한 시각화: [ALF를 쓰는 곳과 관리 범위](visuals/alf-usage-scope.png) ([HTML](visuals/alf-usage-scope.html)) |
 

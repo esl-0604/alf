@@ -1,6 +1,6 @@
 # System Requirements Specification (SyRS)
 
-**v0.4 · 검토 초안 · 승인 전.** [URS v0.5 후보](URS.md)의 [SC-07 첫 범위](../product/first-scope.md)만 상세화한다. 상위 근거는 [검토한 URS 커밋](https://github.com/esl-0604/alf/blob/6b0d30aa396d9e0ec914d49bf697c0e3db2ecf64/docs/requirements/URS.md)과 [ALF-0009](../changes/ALF-0009.md)에서 추가한 URS-027–032이며, **승인된 개정 번호로 취급하지 않는다**. 기준선 확정 시 실제 `ID@revision`과 범위를 대조한다.
+**v0.4 · 승인된 기준선 (2026-11-29, [ALF-0011](../changes/ALF-0011.md)).** 승인된 [URS v0.5](URS.md)의 [SC-07 첫 범위](../product/first-scope.md)만 상세화한다. 승인 개정은 ALF-0011에 기록한 `main` 커밋의 내용이며, 이후 변경은 새 개정으로 기록한다.
 
 이번 명세는 브라우저에서 제품을 만들고 URS → SyRS → 시스템 아키텍처 → 정식 DEV 발행에 이르는 **ALF의 동작**을 규정한다. 실제 Git 연동, 개발 코드 작성, 제품 V&V 실행, 배포·운영 QA는 제외한다. 여기서 검증 방법·완료 기준을 **작성하는 것**과 나중에 그 검증을 **실행하는 것**을 구분한다.
 
@@ -19,7 +19,7 @@
 
 ## 2. 첫 범위의 시스템 요구사항
 
-**상태:** 각 항목의 SyVE는 [검증 계획](../verification/SC-07-SyVE.md)에 연결한다. 표의 `URS-*`는 승인 전 추적 링크다. 초안의 불완전한 데이터는 저장할 수 있으나 공식 상태는 바뀌지 않는다.
+**상태:** 각 항목의 SyVE는 [검증 계획](../verification/SC-07-SyVE.md)에 연결한다. 표의 `URS-*`는 승인된 상위 URS다. 초안의 불완전한 데이터는 저장할 수 있으나 공식 상태는 바뀌지 않는다.
 
 | ID | 카테고리 | 상위 | 시스템 요구 | SyVE |
 | --- | --- | --- | --- | --- |

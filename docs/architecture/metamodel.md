@@ -1,4 +1,4 @@
-# Lifecycle Metamodel v0.2 초안
+# Lifecycle Metamodel v0.2
 
 | 객체 집합 | 관계 및 역할 |
 | --- | --- |
