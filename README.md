@@ -4,7 +4,7 @@
 
 A self-hosted platform that links product requirements to code, verification, and releases without replacing Git or CI/CD.
 
-**Status:** Phase 0 (design only; no runnable release).
+**Status:** Phase 0. Design under review; try the [local SC-07 demo](examples/sc07-demo/README.md). No release yet.
 
 ## Continuous V-Model
 
