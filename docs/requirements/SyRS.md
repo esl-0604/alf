@@ -1,6 +1,6 @@
 # System Requirements Specification (SyRS)
 
-**v0.4 · 검토 초안 · 승인 전.** [URS v0.5 후보](URS.md)의 [SC-07 첫 범위](../product/first-scope.md)만 상세화한다. 상위 근거는 [검토한 URS 커밋](https://github.com/esl-0604/alf/blob/6b0d30aa396d9e0ec914d49bf697c0e3db2ecf64/docs/requirements/URS.md)과 [ALF-0009](../changes/ALF-0009.md)에서 추가한 URS-027~032이며, **승인된 개정 번호로 취급하지 않는다**. 기준선 확정 시 실제 `ID@revision`과 범위를 대조한다.
+**v0.4 · 검토 초안 · 승인 전.** [URS v0.5 후보](URS.md)의 [SC-07 첫 범위](../product/first-scope.md)만 상세화한다. 상위 근거는 [검토한 URS 커밋](https://github.com/esl-0604/alf/blob/6b0d30aa396d9e0ec914d49bf697c0e3db2ecf64/docs/requirements/URS.md)과 [ALF-0009](../changes/ALF-0009.md)에서 추가한 URS-027–032이며, **승인된 개정 번호로 취급하지 않는다**. 기준선 확정 시 실제 `ID@revision`과 범위를 대조한다.
 
 이번 명세는 브라우저에서 제품을 만들고 URS → SyRS → 시스템 아키텍처 → 정식 DEV 발행에 이르는 **ALF의 동작**을 규정한다. 실제 Git 연동, 개발 코드 작성, 제품 V&V 실행, 배포·운영 QA는 제외한다. 여기서 검증 방법·완료 기준을 **작성하는 것**과 나중에 그 검증을 **실행하는 것**을 구분한다.
 
@@ -45,7 +45,7 @@
 
 ## 3. 후속 범위 요구
 
-v0.2의 다음 항목은 삭제하지 않고 후속 범위에 둔다. 승인·구현을 뜻하지 않는다. 기존 SYRS-001의 다대다 연결과 SYRS-012의 외부 구현 연결은 별도 ID로 분리했다. SYRS-023~027은 v0.4에서 [ADR-0002](../decisions/0002-agent-dev-vv-defect-loop.md)에 따라 추가했다.
+v0.2의 다음 항목은 삭제하지 않고 후속 범위에 둔다. 승인·구현을 뜻하지 않는다. 기존 SYRS-001의 다대다 연결과 SYRS-012의 외부 구현 연결은 별도 ID로 분리했다. SYRS-023–027은 v0.4에서 [ADR-0002](../decisions/0002-agent-dev-vv-defect-loop.md)에 따라 추가했다.
 
 | ID | 카테고리 | 상위 | 시스템 요구 | 검증 후보 |
 | --- | --- | --- | --- | --- |

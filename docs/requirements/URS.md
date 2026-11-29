@@ -1,6 +1,6 @@
 # Agentic Lifecycle Framework: 사용자 요구사항 명세 (URS)
 
-**v0.5 · 기준선 후보 · 검토 대기.** 이 문서는 ALF 자체의 제품 요구사항이다. 수용 기준은 SyVA 계획이며 실행 결과가 아니다. 기술 방식은 [SyRS](SyRS.md)와 설계에서 정한다. v0.5는 [ADR-0002](../decisions/0002-agent-dev-vv-defect-loop.md)에 따라 URS-027~032를 추가하고 URS-007을 보완했다.
+**v0.5 · 기준선 후보 · 검토 대기.** 이 문서는 ALF 자체의 제품 요구사항이다. 수용 기준은 SyVA 계획이며 실행 결과가 아니다. 기술 방식은 [SyRS](SyRS.md)와 설계에서 정한다. v0.5는 [ADR-0002](../decisions/0002-agent-dev-vv-defect-loop.md)에 따라 URS-027–032를 추가하고 URS-007을 보완했다.
 
 ## 1. 목적과 범위
 
