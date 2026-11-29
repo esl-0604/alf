@@ -1,6 +1,6 @@
 # SC-07 1차 데모 검증 기록
 
-**대상:** [SC-07 로컬 데모](../../examples/sc07-demo/README.md)와 가상 제품 `Orbit 북마크`. 2026-11-29, macOS, Node.js v26.5.0, SQLite 3.53.3에서 확인했다. 데모 구현의 동작 확인이며 ALF 제품의 SyVE/SyVA나 기준선 승인을 대신하지 않는다.
+**대상:** [SC-07 로컬 데모](https://github.com/esl-0604/alf/blob/cc16da0aef1a0e77f8642445c1880b5f27467eaa/examples/sc07-demo/README.md)(ALF-0012에서 [`app/`](../../app/README.md)으로 이동)와 가상 제품 `Orbit 북마크`. 2026-11-29, macOS, Node.js v26.5.0, SQLite 3.53.3에서 확인했다. 데모 구현의 동작 확인이며 ALF 제품의 SyVE/SyVA나 기준선 승인을 대신하지 않는다.
 
 ## 자동 테스트: `npm test` 13개 통과
 
