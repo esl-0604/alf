@@ -1,0 +1,12 @@
+{
+  "name": "alf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ALF Phase 0 prototype: a web console and an MCP server on one local database",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "node app/web.mjs",
+    "mcp": "node app/mcp.mjs",
+    "test": "node --test app/test/*.test.mjs"
+  }
+}
